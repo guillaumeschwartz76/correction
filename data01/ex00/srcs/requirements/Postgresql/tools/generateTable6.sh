@@ -20,7 +20,7 @@ then
     user_session UUID
     );"
 
-    psql -d piscineds -c "\copy items FROM 'item.csv' DELIMITER ',' CSV HEADER;"
+    psql -d piscineds -c "\copy items FROM '/tmp/csv/item/item.csv' DELIMITER ',' CSV HEADER;"
     psql -d piscineds -c "GRANT ALL PRIVILEGES ON TABLE \"items\" TO \"gschwart\";"
 
     echo "items table create"

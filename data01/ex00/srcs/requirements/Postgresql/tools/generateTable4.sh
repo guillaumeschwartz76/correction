@@ -1,8 +1,6 @@
 #!/bin/bash
 
-echo "generateTable 4 clean"
-
-name_Table3="customers"
+echo "generateTable 4"
 
 psql -d piscineds -c "
 -- 1. Suppression des doublons strictement identiques
