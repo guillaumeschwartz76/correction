@@ -23,8 +23,7 @@ RUN rm -rf /var/lib/postgresql/18/main && \
 
 # Copie le script d'entrée
 COPY entrypoint.sh /docker-entrypoint.sh
-RUN chmod 755 /docker-entrypoint.sh \
-    && chown root:root /docker-entrypoint.sh
+RUN chmod +x /docker-entrypoint.sh
 
 # Copie le script dans le conteneur
 COPY ./tools/generateTable.sh /usr/local/bin/generateTable.sh
@@ -34,14 +33,23 @@ RUN chmod +x /usr/local/bin/generateTable.sh
 COPY ./tools/generateTable2.sh /usr/local/bin/generateTable2.sh
 RUN chmod +x /usr/local/bin/generateTable2.sh
 
+COPY ./tools/generateTable3.sh /usr/local/bin/generateTable3.sh
+RUN chmod +x /usr/local/bin/generateTable3.sh
+
 COPY ./tools/generateTable4.sh /usr/local/bin/generateTable4.sh
 RUN chmod +x /usr/local/bin/generateTable4.sh
 
-COPY ./tools/generateTable6.sh /usr/local/bin/generateTable6.sh
-RUN chmod +x /usr/local/bin/generateTable6.sh
+COPY ./tools/generateTable5.sh /usr/local/bin/generateTable5.sh
+RUN chmod +x /usr/local/bin/generateTable5.sh
 
-COPY ./tools/generateTable7.sh /usr/local/bin/generateTable7.sh
-RUN chmod +x /usr/local/bin/generateTable7.sh
+COPY ./tools/generateTableA.sh /usr/local/bin/generateTableA.sh
+RUN chmod +x /usr/local/bin/generateTableA.sh
+
+COPY ./tools/generateTableB.sh /usr/local/bin/generateTableB.sh
+RUN chmod +x /usr/local/bin/generateTableB.sh
+
+COPY ./tools/generateTableC.sh /usr/local/bin/generateTableC.sh
+RUN chmod +x /usr/local/bin/generateTableC.sh
 
 USER postgres
 

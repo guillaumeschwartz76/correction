@@ -42,8 +42,7 @@ RUN mkdir -p /var/lib/pgadmin /var/log/pgadmin \
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
-COPY --chown=www-data:www-data: servers.json /tmp/servers.json
-RUN chmod 644 /tmp/servers.json
+COPY servers.json /tmp/servers.json
 
 # pgAdmin (via Apache) écoute sur le port 80 à l'intérieur du conteneur
 EXPOSE 80
